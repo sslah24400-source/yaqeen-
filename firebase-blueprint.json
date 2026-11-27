@@ -1,0 +1,211 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "An electric bike or scooter spare part in the VoltBike store catalog.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "description": "UID of the store admin who created the product." },
+        "nameAr": { "type": "string", "description": "Arabic product name." },
+        "subtitleAr": { "type": "string", "description": "Short Arabic subtitle." },
+        "categoryId": { "type": "string", "description": "Category ID matching /categories/{categoryId}." },
+        "priceUsd": { "type": "number", "description": "Current price in USD." },
+        "oldPriceUsd": { "type": "number", "description": "Optional strikethrough old price in USD." },
+        "voltageTag": { "type": "string", "description": "Voltage or wheel size tag." },
+        "specHighlight": { "type": "string", "description": "Key spec highlight." },
+        "compatibility": { "type": "string", "description": "Compatibility description." },
+        "warrantyMonths": { "type": "integer", "description": "Warranty period in months." },
+        "rating": { "type": "number", "description": "Average product rating." },
+        "reviewCount": { "type": "integer", "description": "Total reviews count." },
+        "stockCount": { "type": "integer", "description": "Units in stock." },
+        "descriptionAr": { "type": "string", "description": "Full Arabic description." },
+        "specsSerialized": { "type": "string", "description": "Key-value specs string." },
+        "imageUrl": { "type": "string", "description": "Optional HTTPS product image URL." },
+        "featured": { "type": "boolean", "description": "Whether featured on home screen." },
+        "active": { "type": "boolean", "description": "Whether visible to customers." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on create." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update." }
+      },
+      "required": [
+        "ownerId", "nameAr", "subtitleAr", "categoryId", "priceUsd", "voltageTag",
+        "specHighlight", "compatibility", "warrantyMonths", "rating", "reviewCount",
+        "stockCount", "descriptionAr", "specsSerialized", "featured", "active",
+        "createdAt", "updatedAt"
+      ]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Store product section/category managed by the store owner.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "nameAr": { "type": "string" },
+        "subtitleAr": { "type": "string" },
+        "iconKey": { "type": "string" },
+        "sortOrder": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "nameAr", "subtitleAr", "iconKey", "sortOrder", "createdAt", "updatedAt"]
+    },
+    "CartItem": {
+      "title": "CartItem",
+      "description": "A user's shopping cart line item.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "productId": { "type": "string" },
+        "quantity": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "productId", "quantity", "createdAt", "updatedAt"]
+    },
+    "FavoriteItem": {
+      "title": "FavoriteItem",
+      "description": "A user's favorited product reference.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "productId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "productId", "createdAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "A customer checkout order.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "orderCode": { "type": "string" },
+        "customerName": { "type": "string" },
+        "phone": { "type": "string" },
+        "address": { "type": "string" },
+        "paymentMethod": { "type": "string" },
+        "itemsSummary": { "type": "string" },
+        "itemCount": { "type": "integer" },
+        "subtotalAmount": { "type": "number" },
+        "deliveryFee": { "type": "number" },
+        "discountAmount": { "type": "number" },
+        "totalAmount": { "type": "number" },
+        "status": { "type": "string", "enum": ["قيد التجهيز", "تم الشحن", "تم التسليم"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId", "orderCode", "customerName", "phone", "address", "paymentMethod",
+        "itemsSummary", "itemCount", "subtotalAmount", "deliveryFee", "discountAmount",
+        "totalAmount", "status", "createdAt", "updatedAt"
+      ]
+    },
+    "ChatThread": {
+      "title": "ChatThread",
+      "description": "Support chat thread metadata for a customer.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "customerName": { "type": "string" },
+        "lastMessage": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "customerName", "lastMessage", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "A single message inside a customer support chat thread.",
+      "type": "object",
+      "properties": {
+        "senderId": { "type": "string" },
+        "senderRole": { "type": "string", "enum": ["USER", "SUPPORT"] },
+        "text": { "type": "string" },
+        "attachedProductId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["senderId", "senderRole", "text", "createdAt"]
+    },
+    "StoreSettings": {
+      "title": "StoreSettings",
+      "description": "Store bio, location, payout card display info, contact numbers, social URLs, and direct links.",
+      "type": "object",
+      "properties": {
+        "whatsappPhone": { "type": "string" },
+        "tiktokUrl": { "type": "string" },
+        "facebookUrl": { "type": "string" },
+        "directLinks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "title": { "type": "string" },
+              "url": { "type": "string" }
+            },
+            "required": ["title", "url"]
+          }
+        },
+        "storeAbout": { "type": "string" },
+        "storeAddress": { "type": "string" },
+        "storeMapUrl": { "type": "string" },
+        "payoutCardHolder": { "type": "string" },
+        "payoutCardDisplay": { "type": "string" },
+        "payoutBankName": { "type": "string" },
+        "payoutNote": { "type": "string" },
+        "appLogoUrl": { "type": "string" },
+        "heroBannerUrl": { "type": "string" },
+        "updatedBy": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["whatsappPhone", "tiktokUrl", "facebookUrl", "directLinks", "updatedBy", "updatedAt"]
+    },
+    "Announcement": {
+      "title": "Announcement",
+      "description": "Broadcast notification sent by store owner to all users.",
+      "type": "object",
+      "properties": {
+        "senderId": { "type": "string" },
+        "title": { "type": "string" },
+        "body": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["senderId", "title", "body", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/Category" },
+      "description": "Dynamic store categories managed by store admin."
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Shared store parts catalog managed by store admin."
+    },
+    "/users/{userId}/cart/{productId}": {
+      "schema": { "$ref": "#/entities/CartItem" },
+      "description": "User-scoped shopping cart items."
+    },
+    "/users/{userId}/favorites/{productId}": {
+      "schema": { "$ref": "#/entities/FavoriteItem" },
+      "description": "User-scoped saved favorite product IDs."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Customer orders readable by owner and store admin."
+    },
+    "/chats/{chatUserId}": {
+      "schema": { "$ref": "#/entities/ChatThread" },
+      "description": "Customer support chat thread summaries."
+    },
+    "/chats/{chatUserId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Real-time messages between customer and store support."
+    },
+    "/store_settings/{settingId}": {
+      "schema": { "$ref": "#/entities/StoreSettings" },
+      "description": "Public store bio, location, payout details, social links, and custom direct links."
+    },
+    "/announcements/{announcementId}": {
+      "schema": { "$ref": "#/entities/Announcement" },
+      "description": "Broadcast notifications published by the store owner."
+    }
+  }
+}

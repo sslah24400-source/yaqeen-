@@ -1,0 +1,6 @@
+{
+  "name": "ايرون بايك",
+  "description": "متجر متخصص لبيع أدوات وقطع غيار الدراجات الكهربائية والشحن: سكليترات، تايرات، بطاريات، وشواحن مع سلة مشتريات ودردشة داخل التطبيق.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

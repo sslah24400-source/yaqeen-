@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "452059268620",
+    "project_id": "gen-lang-client-0070189249",
+    "storage_bucket": "gen-lang-client-0070189249.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:452059268620:android:eb44cdbe02b1d386dcd029",
+        "android_client_info": {
+          "package_name": "com.aistudio.ebikeparts.vqxkrm"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "452059268620-e1ffb798rvvs527gc9i9f56b2jhkptm8.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.aistudio.ebikeparts.vqxkrm",
+            "certificate_hash": "cf51226cd6c27f38de7add351d7836b607d7e8fc"
+          }
+        },
+        {
+          "client_id": "452059268620-tlm5o4aeob1v6ioer976ako64p3sm48l.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCBQ90kkKsU92LQWGzs4pgReaAEAdEnd68"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "452059268620-tlm5o4aeob1v6ioer976ako64p3sm48l.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
